@@ -16,11 +16,8 @@ public class ProductoDao {
     public List<Product> listar() {
 
         List<Product> lista = new ArrayList<>();
-
         RestTemplate restTemplate = new RestTemplate();
-
         String endPoint = "http://localhost:8080/product";
-
         ResponseEntity<Product[]> responseEntity = restTemplate.getForEntity(endPoint, Product[].class);
 
         if(responseEntity.getStatusCode().is2xxSuccessful()){
@@ -35,10 +32,8 @@ public class ProductoDao {
 
         RestTemplate restTemplate = new RestTemplate();
         String endPoint = "http://localhost:8080/product";
-
         HttpHeaders httpHeaders = new HttpHeaders();
         httpHeaders.setContentType(MediaType.APPLICATION_JSON);
-
         HttpEntity<Product> httpEntity = new HttpEntity<>(product,httpHeaders);
 
         if(product.getId() ==null){
@@ -52,25 +47,19 @@ public class ProductoDao {
     public Product buscarPorId(int id){
 
         Product product = null;
-
         RestTemplate restTemplate = new RestTemplate();
-
         String url = "http://localhost:8080/product/" + id;
-
         ResponseEntity<ProductDto> forEntity = restTemplate.getForEntity(url, ProductDto.class);
 
         if(forEntity.getStatusCode().is2xxSuccessful()){
             ProductDto productDto = forEntity.getBody();
             product = productDto.getProducto();
         }
-
         return product;
     }
 
     public void deleteProductById(int id){
-
         RestTemplate restTemplate = new RestTemplate();
-
         restTemplate.delete("http://localhost:8080/product?id="+id);
     }
 

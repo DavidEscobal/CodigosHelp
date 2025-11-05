@@ -32,7 +32,7 @@ public class ProductController {
     public String listarProductos(Model model) {
         //model.addAttribute("listaProductos", productRepository.findAll());
         model.addAttribute("listaProductos", productoDao.listar());
-        return "product/list";
+        return "product/listarProducto";
     }
 
     @GetMapping("/new")

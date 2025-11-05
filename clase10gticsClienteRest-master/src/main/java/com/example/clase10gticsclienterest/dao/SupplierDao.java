@@ -16,18 +16,14 @@ public class SupplierDao {
     public List<Supplier> listar() {
 
         List<Supplier> lista = new ArrayList<>();
-
         RestTemplate restTemplate = new RestTemplate();
-
         String endPoint = "http://localhost:8080/supplier";
-
         ResponseEntity<Supplier[]> responseEntity = restTemplate.getForEntity(endPoint, Supplier[].class);
 
         if(responseEntity.getStatusCode().is2xxSuccessful()){
             Supplier[] body = responseEntity.getBody();
             lista = Arrays.asList(body);
         }
-
         return lista;
     }
 }

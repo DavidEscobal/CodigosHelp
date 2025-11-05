@@ -16,18 +16,14 @@ public class CategoryDao {
     public List<Category> listar() {
 
         List<Category> lista = new ArrayList<>();
-
         RestTemplate restTemplate = new RestTemplate();
-
         String endPoint = "http://localhost:8080/category";
-
         ResponseEntity<Category[]> responseEntity = restTemplate.getForEntity(endPoint, Category[].class);
 
         if(responseEntity.getStatusCode().is2xxSuccessful()){
             Category[] body = responseEntity.getBody();
             lista = Arrays.asList(body);
         }
-
         return lista;
     }
 }
